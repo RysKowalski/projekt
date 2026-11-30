@@ -161,9 +161,9 @@ async def login_for_access_token(
     return Token(access_token=access_token, token_type="bearer")
 
 
-@api_router.post("/ttf")  # get requests cannot have a body
+@api_router.get("/ttf")  # get requests cannot have a body
 async def get_ttf(
-    project_id: Annotated[int, Depends(get_project_id)],
+    _: Annotated[int, Depends(get_current_user)],
 ) -> Response:
     project: Project | None = db.get_project(project_id)
     if project is None:
