@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/CSS_Libraries/base.css">
+  <link rel="stylesheet" href="/CSS_Libraries/index.css">
+  <link rel="stylesheet" href="/CSS_Libraries/template.css">
+</head>
+
+<body>
+  <header>
+    <a href="/" id="header-icon-link"><img src="/Images/Icons/home.png" alt="home" id="header-icon"></a>
+    <div id="toolbar">
+      <a href="/Sites/Login/login.html" class="toolbarButton">Logowanie</a>
+      <a href="/Sites/Register/register.html" class="toolbarButton">Rejestracja</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="templates"></div> <br>
+
+    <div id="user-selection">
+      <h1>Wybierz własne</h1>
+      <input type="text" name="char" value="a" maxlength="1" id="input-character">
+      <input type="button" name="dodaj" value="dodaj" id="enter-character">
+    </div>
+
+  </main>
+
+
+  <script type="module" src="template.js"></script>
+</body>
+
+</html>

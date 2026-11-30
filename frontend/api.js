@@ -1,4 +1,3 @@
-
 const TOKEN_KEY = "access_token";
 
 export const API = (() => {
@@ -79,8 +78,10 @@ export const API = (() => {
     logout,
     request,
 
-    get: (url, options = {}) =>
-      request(url, { ...options, method: "GET" }),
+    get: (url, options = {}) => {
+      const params = new URLSearchParams(options)
+      return request(url + '?' + params, { method: "GET" })
+    },
 
     post: (url, body, options = {}) =>
       request(url, {
