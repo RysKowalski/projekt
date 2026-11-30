@@ -78,9 +78,11 @@ export const API = (() => {
     logout,
     request,
 
-    get: (url, options = {}) => {
-      const params = new URLSearchParams(options)
-      return request(url + '?' + params, { method: "GET" })
+    get: (url, params = {}, options = {}) => {
+      const query = new URLSearchParams(params);
+      const separator = url.includes("?") ? "&" : "?";
+
+      return request(query.size ? `${url}${separator}${query}` : url, { ...options, method: "GET" })
     },
 
     post: (url, body, options = {}) =>

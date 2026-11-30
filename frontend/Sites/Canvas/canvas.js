@@ -232,7 +232,6 @@ function nextCharacter() {
 async function finish() {
   const project = { bitmaps: fullBitMap, project_id: { id: 15 } };
 
-  await API.login("rys", "kowalski")
   const data = await API.put("/api/bitmaps", project);
   console.log(await API.get("/api/project", { id: 15 }))
   console.log(data);
