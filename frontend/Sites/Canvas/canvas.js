@@ -234,5 +234,6 @@ async function finish() {
 
   await API.login("rys", "kowalski")
   const data = await API.put("/api/bitmaps", project);
+  console.log(await API.get("/api/project", { id: 15 }))
   console.log(data);
 }
