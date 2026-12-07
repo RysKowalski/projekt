@@ -141,7 +141,15 @@ export const API = (() => {
   }
 
   async function deleteRequest(url, options = {}) {
-    return request(url, { ...options, method: "DELETE" })
+    return request(url, {
+      ...options,
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+      body: JSON.stringify(body),
+    })
   }
 
   return {
