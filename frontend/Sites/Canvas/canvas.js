@@ -228,11 +228,8 @@ function nextCharacter() {
   backgroundCtx.fillText(currentCharacter, fontWidth / 2, fontHeight / 2);
 }
 
+let id = 1;
 async function finish() {
-    const project = {bitmaps: fullBitMap, project_id: {id: 0}};
-    console.log(project);
-
-    await API.login("a", "b");
-  const data = await API.put("/api/bitmaps", project);
+  const data = await API.updateBitmaps(id, fullBitMap);
   console.log(data);
 }
