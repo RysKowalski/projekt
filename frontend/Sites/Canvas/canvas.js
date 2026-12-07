@@ -40,7 +40,7 @@ mainCtx.strokeStyle = "#fafafa";
 
 let fullBitMap = {};
 let i = 0;
-let charset = ['a', 'b', 'c'];
+let charset = sessionStorage.getItem("chars");
 let currentCharacter = charset[i];
 
 backgroundCtx.font = "180px Arial";

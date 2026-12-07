@@ -1,3 +1,5 @@
+import { API } from "/api.js";
+
 function generate_templates() {
   const templates = get_templates()
 
@@ -35,22 +37,30 @@ function generate_template(name, description, chars) {
   descriptionElement.textContent = description;
 
   template.addEventListener("click", () => {
-    on_template_selected(chars);
+    select(chars);
   });
 
   template.append(nameElement, descriptionElement);
   document.getElementById("templates").appendChild(template);
 }
 
-function on_template_selected(chars) {
-  sessionStorage.setItem("chars", chars)
-  window.location.href = "/Sites/Canvas/canvas.html"
+async function select(chars) {
+
+  const id = (await API.createProject("nazwa")).id
+
+  const object = Object.fromEntries(
+    Array.from(chars, char => [char, []])
+  );
+
+  await API.updateBitmaps(id, object)
+
+  window.location.href = "/"
 }
 
 
 function select_chars() {
   const input = document.getElementById("input-characters")
-  on_template_selected(input.value)
+  select(input.value)
 }
 
 generate_templates()
