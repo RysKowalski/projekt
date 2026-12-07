@@ -84,7 +84,8 @@ function getMousePos(e) {
 
   return {
     x: (e.clientX - rect.left) * (fontWidth / rect.width),
-        y: (e.clientY - rect.top) * (fontHeight / rect.height)};
+    y: (e.clientY - rect.top) * (fontHeight / rect.height)
+  };
 }
 
 
@@ -97,7 +98,7 @@ document.getElementById("eraseAll").addEventListener("click", eraseAll);
 
 updateToolSize();
 
-for(const child of toolbox.children) {
+for (const child of toolbox.children) {
   if (child.className != "tool" || child.dataset.selectable == "false") {
     continue;
   }
@@ -121,7 +122,7 @@ function toolSelect(selectedTool) {
 }
 
 function updateToolProperties(selectedTool) {
-    switch(selectedTool) {
+  switch (selectedTool) {
     case "pencil":
       mainCtx.lineWidth = sizeSlider.value;
       mainCtx.globalCompositeOperation = "source-over";
