@@ -84,7 +84,8 @@ function getMousePos(e) {
 
   return {
     x: (e.clientX - rect.left) * (fontWidth / rect.width),
-        y: (e.clientY - rect.top) * (fontHeight / rect.height)};
+    y: (e.clientY - rect.top) * (fontHeight / rect.height)
+  };
 }
 
 
@@ -97,7 +98,7 @@ document.getElementById("eraseAll").addEventListener("click", eraseAll);
 
 updateToolSize();
 
-for(const child of toolbox.children) {
+for (const child of toolbox.children) {
   if (child.className != "tool" || child.dataset.selectable == "false") {
     continue;
   }
@@ -121,7 +122,7 @@ function toolSelect(selectedTool) {
 }
 
 function updateToolProperties(selectedTool) {
-    switch(selectedTool) {
+  switch (selectedTool) {
     case "pencil":
       mainCtx.lineWidth = sizeSlider.value;
       mainCtx.globalCompositeOperation = "source-over";
@@ -229,10 +230,10 @@ function nextCharacter() {
 }
 
 async function finish() {
-    const project = {bitmaps: fullBitMap, project_id: {id: 0}};
-    console.log(project);
+  const project = { bitmaps: fullBitMap, project_id: { id: 0 } };
+  console.log(project);
 
-    await API.login("a", "b");
+  await API.login("a", "b");
   const data = await API.put("/api/bitmaps", project);
   console.log(data);
 }

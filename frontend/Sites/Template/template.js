@@ -47,23 +47,18 @@ function on_template_selected(chars) {
   window.location.href = "/Sites/Canvas/canvas.html"
 }
 
-generate_templates()
 
-function add_char() {
-  const input = document.getElementById("input-character")
-  const char = input.value
-  if (char === "")
-    return
-  input.value = ""
-
-
-  console.log(char)
+function select_chars() {
+  const input = document.getElementById("input-characters")
+  on_template_selected(input.value)
 }
 
-document.getElementById("input-character").addEventListener("keydown", (event) => {
+generate_templates()
+
+document.getElementById("input-characters").addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
-    add_char()
+    select_chars()
   }
 });
 
-document.getElementById("enter-character").addEventListener("click", add_char)
+document.getElementById("enter-characters").addEventListener("click", select_chars)
