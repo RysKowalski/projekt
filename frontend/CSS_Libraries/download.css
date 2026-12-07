@@ -1,0 +1,40 @@
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+h1 {
+    color: white;
+}
+
+
+.display-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;    
+    min-height: 100vh;      
+    padding: 10px;
+    min-height: 100vh;
+    padding: 10px;
+    gap: 20px;
+}
+
+.download-button {
+    text-decoration: none;
+    display: inline-block;
+    border: 2px solid white; 
+    color: white;
+    font-size: 20px;
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: 0.2s;
+} 
+
+.download-button:hover {
+    color: black;
+    background-color: white;
+
+}
+
