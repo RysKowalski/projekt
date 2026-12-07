@@ -161,9 +161,9 @@ async def login_for_access_token(
     return Token(access_token=access_token, token_type="bearer")
 
 
-@api_router.post("/ttf")  # get requests cannot have a body
+@api_router.get("/ttf")  # get requests cannot have a body
 async def get_ttf(
-    project_id: Annotated[int, Depends(get_project_id)],
+    _: Annotated[int, Depends(get_current_user)],
 ) -> Response:
     project: Project | None = db.get_project(project_id)
     if project is None:
@@ -210,9 +210,7 @@ def create_project(
 
 
 @api_router.delete("/delete_project")
-def delete_project(
-    project_id: int, _: Annotated[User, Depends(get_current_user)]
-) -> None:
+def delete_project(project_id: Annotated[int, Depends(get_project_id)]) -> None:
     db.delete_project(project_id)
 
 
@@ -224,8 +222,10 @@ def get_project_list(
 
 
 @api_router.get("/project")
-def get_project(project_id: Annotated[int, Depends(get_project_id)]) -> Project | None:
-    return db.get_project(project_id)
+def get_project(
+    id: int, _: Annotated[int, Depends(get_current_user)]
+) -> Project | None:
+    return db.get_project(id)
 
 
 @api_router.put("/bitmaps")
@@ -237,8 +237,8 @@ def put_bitmaps(
 
 
 @api_router.get("/bitmaps")
-def get_bitmaps(project_id: Annotated[int, Depends(get_project_id)]) -> Bitmaps:
-    return db.get_bitmap(project_id)
+def get_bitmaps(id: int, _: Annotated[int, Depends(get_current_user)]) -> Bitmaps:
+    return db.get_bitmap(id)
 
 
 app.include_router(api_router)

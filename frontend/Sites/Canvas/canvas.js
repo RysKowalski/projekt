@@ -51,41 +51,41 @@ backgroundCtx.fillStyle = "#1a1a1d"
 backgroundCtx.fillText(currentCharacter, fontWidth / 2, fontHeight / 2);
 
 mainCanvas.addEventListener("mousedown", (e) => {
-    drawing = true;
+  drawing = true;
 
-    const pos = getMousePos(e);
+  const pos = getMousePos(e);
 
-    lastX = pos.x;
-    lastY = pos.y;
+  lastX = pos.x;
+  lastY = pos.y;
 });
 
 mainCanvas.addEventListener("mouseup", () => {
-    drawing = false;
+  drawing = false;
 });
 
 mainCanvas.addEventListener("mousemove", (e) => {
-    if (!drawing) return;
+  if (!drawing) return;
 
-    const pos = getMousePos(e);
+  const pos = getMousePos(e);
 
-    mainCtx.beginPath();
+  mainCtx.beginPath();
 
-    mainCtx.moveTo(lastX, lastY);
-    mainCtx.lineTo(pos.x, pos.y);
+  mainCtx.moveTo(lastX, lastY);
+  mainCtx.lineTo(pos.x, pos.y);
 
-    mainCtx.stroke();
+  mainCtx.stroke();
 
-    lastX = pos.x;
-    lastY = pos.y;
+  lastX = pos.x;
+  lastY = pos.y;
 });
 
 function getMousePos(e) {
-    const rect = mainCanvas.getBoundingClientRect();
+  const rect = mainCanvas.getBoundingClientRect();
 
-    return {
-        x: (e.clientX - rect.left) * (fontWidth / rect.width), 
+  return {
+    x: (e.clientX - rect.left) * (fontWidth / rect.width),
         y: (e.clientY - rect.top) * (fontHeight / rect.height)};
-    }
+}
 
 
 //toolbox
@@ -98,50 +98,50 @@ document.getElementById("eraseAll").addEventListener("click", eraseAll);
 updateToolSize();
 
 for(const child of toolbox.children) {
-    if (child.className != "tool" || child.dataset.selectable == "false") {
-        continue;
-    }
-    
-    child.addEventListener("click", () => {
-        toolSelect(child.dataset.toolName);
-    });
+  if (child.className != "tool" || child.dataset.selectable == "false") {
+    continue;
+  }
+
+  child.addEventListener("click", () => {
+    toolSelect(child.dataset.toolName);
+  });
 }
 
 function toolSelect(selectedTool) {
-    for (const child of toolbox.children) {
-        child.dataset.selected = "false";
-    }
+  for (const child of toolbox.children) {
+    child.dataset.selected = "false";
+  }
 
-    for (const child of toolbox.children) {
-        if (child.dataset.toolName == selectedTool) {
-            child.dataset.selected = "true";
-            updateToolProperties(selectedTool);
-        }
+  for (const child of toolbox.children) {
+    if (child.dataset.toolName == selectedTool) {
+      child.dataset.selected = "true";
+      updateToolProperties(selectedTool);
     }
+  }
 }
 
 function updateToolProperties(selectedTool) {
     switch(selectedTool) {
-        case "pencil":
-            mainCtx.lineWidth = sizeSlider.value;
-            mainCtx.globalCompositeOperation = "source-over";
-            mainCtx.strokeStyle = "#fafafa";
-            break;
+    case "pencil":
+      mainCtx.lineWidth = sizeSlider.value;
+      mainCtx.globalCompositeOperation = "source-over";
+      mainCtx.strokeStyle = "#fafafa";
+      break;
 
-        case "eraser":
-            mainCtx.globalCompositeOperation = "destination-out";
-            break;
-    }
+    case "eraser":
+      mainCtx.globalCompositeOperation = "destination-out";
+      break;
+  }
 }
 
 function updateToolSize() {
-    const label = document.getElementById("slider-label");
-    label.innerHTML = sizeSlider.value;
-    mainCtx.lineWidth = sizeSlider.value;
+  const label = document.getElementById("slider-label");
+  label.innerHTML = sizeSlider.value;
+  mainCtx.lineWidth = sizeSlider.value;
 }
 
 function eraseAll() {
-    mainCtx.clearRect(0, 0, fontWidth, fontHeight);
+  mainCtx.clearRect(0, 0, fontWidth, fontHeight);
 }
 
 
@@ -152,80 +152,80 @@ const other = document.getElementById("other");
 other.addEventListener("click", exportData);
 
 function exportData() {
-    const exportCanvas = document.createElement("canvas");
-    const exportCtx = exportCanvas.getContext("2d");
+  const exportCanvas = document.createElement("canvas");
+  const exportCtx = exportCanvas.getContext("2d");
 
-    exportCanvas.width = fontWidth;
-    exportCanvas.height = fontHeight;
+  exportCanvas.width = fontWidth;
+  exportCanvas.height = fontHeight;
 
-    exportCtx.drawImage(mainCanvas, 0, 0, mainCanvas.width, mainCanvas.height, 0, 0, fontWidth, fontHeight);
+  exportCtx.drawImage(mainCanvas, 0, 0, mainCanvas.width, mainCanvas.height, 0, 0, fontWidth, fontHeight);
 
-    const pixels = exportCtx.getImageData(0, 0, fontWidth, fontHeight);
+  const pixels = exportCtx.getImageData(0, 0, fontWidth, fontHeight);
 
-    const bitMap = [];
+  const bitMap = [];
 
-    for (let y = 0; y < fontHeight; y++) {
-        const row = [];
+  for (let y = 0; y < fontHeight; y++) {
+    const row = [];
 
-        for (let x = 0; x < fontWidth; x++) {
-            const i = (y * fontWidth + x) * 4;
+    for (let x = 0; x < fontWidth; x++) {
+      const i = (y * fontWidth + x) * 4;
 
-            if (pixels.data[i + 3] > 127) {
-                row.push(1);
-            }
-            else {
-                row.push(0);
-            }
-        }
-
-        bitMap.push(row);
+      if (pixels.data[i + 3] > 127) {
+        row.push(1);
+      }
+      else {
+        row.push(0);
+      }
     }
 
-    const convertedBitMap = [];
+    bitMap.push(row);
+  }
 
-    for (let y = 0; y < fontHeight; y++) {
-        const row = bitMap[y];
-        const convertedRow = [];
+  const convertedBitMap = [];
 
-        let lastUniqueValue = null;
-        let sameValueCombo = 0;
-        for (let i = 0; i < row.length; i++) {
+  for (let y = 0; y < fontHeight; y++) {
+    const row = bitMap[y];
+    const convertedRow = [];
 
-            if (lastUniqueValue == null) {
-                lastUniqueValue = row[i];
-                sameValueCombo = 1;
-                continue;
-            }
+    let lastUniqueValue = null;
+    let sameValueCombo = 0;
+    for (let i = 0; i < row.length; i++) {
 
-            if (lastUniqueValue == row[i]) {
-                sameValueCombo++;
-            }
-            else {
-                convertedRow.push([Boolean(lastUniqueValue), sameValueCombo]);
-                lastUniqueValue = row[i];
-                sameValueCombo = 1;
-            }
-        }
+      if (lastUniqueValue == null) {
+        lastUniqueValue = row[i];
+        sameValueCombo = 1;
+        continue;
+      }
+
+      if (lastUniqueValue == row[i]) {
+        sameValueCombo++;
+      }
+      else {
         convertedRow.push([Boolean(lastUniqueValue), sameValueCombo]);
-        convertedBitMap.push(convertedRow);
+        lastUniqueValue = row[i];
+        sameValueCombo = 1;
+      }
     }
+    convertedRow.push([Boolean(lastUniqueValue), sameValueCombo]);
+    convertedBitMap.push(convertedRow);
+  }
 
-    fullBitMap[currentCharacter] = convertedBitMap;
+  fullBitMap[currentCharacter] = convertedBitMap;
 
-    if (i + 1 < charset.length) {
-        nextCharacter();
-    }
-    else {
-        finish();
-    }
+  if (i + 1 < charset.length) {
+    nextCharacter();
+  }
+  else {
+    finish();
+  }
 }
 
 function nextCharacter() {
-    eraseAll();
-    i++;
-    currentCharacter = charset[i];
-    backgroundCtx.clearRect(0, 0, fontWidth, fontHeight);
-    backgroundCtx.fillText(currentCharacter, fontWidth / 2, fontHeight / 2);
+  eraseAll();
+  i++;
+  currentCharacter = charset[i];
+  backgroundCtx.clearRect(0, 0, fontWidth, fontHeight);
+  backgroundCtx.fillText(currentCharacter, fontWidth / 2, fontHeight / 2);
 }
 
 async function finish() {
@@ -233,6 +233,6 @@ async function finish() {
     console.log(project);
 
     await API.login("a", "b");
-    const data = await API.put("/api/bitmaps", project);
-    console.log(data);
+  const data = await API.put("/api/bitmaps", project);
+  console.log(data);
 }
