@@ -46,6 +46,11 @@ class ID(BaseModel):
     id: int
 
 
+class ProjectData(BaseModel):
+    id: int
+    name: str
+
+
 load_dotenv()
 # openssl rand -hex 32
 HASHING_KEY: str | None = os.getenv("HASHING_KEY")
@@ -206,8 +211,8 @@ def delete_user(current_user: Annotated[User, Depends(get_current_user)]) -> Non
 def create_project(
     create_project_data: CreateProjectData,
     user: Annotated[User, Depends(get_current_user)],
-) -> int:
-    return db.add_project(user.id, create_project_data.name)
+) -> ID:
+    return ID(id=db.add_project(user.id, create_project_data.name))
 
 
 @api_router.delete("/delete_project")
@@ -218,8 +223,9 @@ def delete_project(project_id: Annotated[int, Depends(get_project_id)]) -> None:
 @api_router.get("/project_list")
 def get_project_list(
     current_user: Annotated[User, Depends(get_current_user)],
-) -> list[tuple[int, str]]:
-    return db.get_project_list(current_user.id)
+) -> list[ProjectData]:
+    l = db.get_project_list(current_user.id)
+    return [ProjectData(id=d[0], name=d[1]) for d in l]
 
 
 @api_router.get("/project")

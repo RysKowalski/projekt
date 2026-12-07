@@ -40,38 +40,66 @@ export const API = (() => {
     setToken(null);
   }
 
+  /**
+  * @returns {{"id": number, "username": string, "created": string}}
+  */
   async function userInfo() {
     return get("/api/me")
   }
 
+  /**
+  * @returns {number}
+  */
   async function register(username, password) {
     return post("/api/register", { username: username, password: password })
   }
 
+  /**
+  * @returns {null}
+  */
   async function deleteThisUser() {
     return deleteRequest("/api/delete_user")
   }
 
+  /**
+  * @returns {{"id": number}}
+  */
   async function createProject(name) {
     return post("/api/create_project", { name: name })
   }
 
+  /**
+  * @returns {null}
+  */
   async function deleteProject(project_id) {
     return deleteRequest("/api/delete_project", { project_id: project_id })
   }
 
+
+  /**
+  * @returns {Array<{"id": number, "name": string}>}
+  */
   async function projectList() {
     return get("/api/project_list")
   }
 
+  /**
+  * @returns {{"id": number, "name": string, "edited": string, "created": string}}
+  */
   async function project(project_id) {
     return get("/api/project", { id: project_id })
   }
 
+  /**
+  * @returns {null}
+  */
   async function updateBitmaps(project_id, bitmaps) {
     return put("/api/bitmaps", { bitmaps: bitmaps, project_id: { id: project_id } })
   }
 
+  /**
+  * @returns {\{string: Array<Array<Array<boolean, number>>>\}}
+  */
   async function projectBitmaps(project_id) {
     return get("/api/bitmaps", { id: project_id })
   }
