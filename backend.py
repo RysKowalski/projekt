@@ -1,5 +1,5 @@
 from io import BytesIO
-
+import json
 from fontTools.pens.ttGlyphPen import TTGlyphPen, Glyph
 from fontTools.fontBuilder import FontBuilder
 from declarations import Bitmaps, Bitmap
@@ -7,27 +7,31 @@ from declarations import Bitmaps, Bitmap
 
 class Font:
     def update_variables(
-        self, bitmaps: Bitmaps, baseline_from_bottom=0, scale=100, unit_per_em=1000
+        self, bitmaps: Bitmaps, baseline_from_bottom=0, unit_per_em=1000
     ):
 
-        self.scale = scale
+        
 
         # every glyph should be the same height!
         self.height: int = len(list(bitmaps.values())[0])
         # ^ it is written like this because we work with bitmapS not bitmap. 
 
+        
+
         # unit per em is canvas for a glyph. it most often should sum to 1000 or 2048
         # it is used for nice scaling so when user selects 6px font it scales to it
         self.unit_per_em: int = unit_per_em
 
-        self.left_margin: int = scale
-        self.right_margin: int = scale
+        self.scale = self.unit_per_em / self.height
+
+        self.left_margin: int = self.scale
+        self.right_margin: int = self.scale
 
         self.baseline = self.height - baseline_from_bottom
         # height - baseline from bottom is baseline from top
 
-        self.ascent = self.baseline * scale
-        self.descent = -1 * baseline_from_bottom * scale
+        self.ascent = int(self.baseline * self.scale)
+        self.descent = int(-1 * baseline_from_bottom * self.scale)
 
         self.bitmaps: Bitmaps = bitmaps
 
@@ -165,19 +169,9 @@ class Font:
                     
 
 if __name__ == '__main__':
-    character = [
-        [False, True,  True,  True,  False],
-        [True,  False, False, False, True],
-        [True,  True,  True,  True,  True],
-        [True,  False, False, False, True],
-        [True,  False, False, False, True]
-    ]
 
-    bitmap = Font.optimize_bitmap(character)
-
-    print(bitmap)
-    bitmaps = {
-        'Ą': bitmap
-    }
+    with open("idk.json", "r") as file:
+        data = json.load(file)
+    bitmaps = {"a": data}
     font = Font()
     font.create_font(bitmaps, "font.ttf", generate_font_file=True)
