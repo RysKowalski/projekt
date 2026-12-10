@@ -166,7 +166,7 @@ async def login_for_access_token(
     return Token(access_token=access_token, token_type="bearer")
 
 
-@api_router.get("/ttf")  # get requests cannot have a body
+@api_router.get("/ttf")
 async def get_ttf(
     project_id: int,
     _: Annotated[int, Depends(get_current_user)],

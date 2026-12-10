@@ -104,6 +104,14 @@ export const API = (() => {
     return get("/api/bitmaps", { id: project_id })
   }
 
+  /**
+   * @param {number} project_id
+   * @returns {Promise<Blob>}
+   */
+  async function downloadFont(project_id) {
+    return get("/api/ttf", { project_id }, { responseType: "blob" });
+  }
+
   async function request(url, options = {}) {
     const token = localStorage.getItem(TOKEN_KEY);
 
@@ -132,6 +140,10 @@ export const API = (() => {
 
     if (response.status === 204) {
       return null;
+    }
+
+    if (options.responseType === "blob") {
+      return response.blob();
     }
 
     return response.json();
@@ -193,6 +205,7 @@ export const API = (() => {
     updateBitmaps,
     projectBitmaps,
     request,
+    downloadFont,
     get,
     post,
     deleteRequest
