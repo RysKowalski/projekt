@@ -2,3 +2,4 @@ __pycache__
 .env
 *.sqlite
 *.ttf
+.DS_Store

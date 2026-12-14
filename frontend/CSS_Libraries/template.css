@@ -15,10 +15,6 @@ main {
   gap: 1.2rem;
 }
 
-.user-selection {
-  width: 60%;
-  margin-top: 10px;
-}
 
 .template {
   min-height: 30px;
@@ -79,4 +75,35 @@ h1 {
 
 input {
   font-family: 'Inter', sans-serif;
+}
+
+.textInput {
+  color: var(--text);
+  background-color: var(--border);
+  width: 80%;
+  margin-top: 10px;
+}
+
+.toolbarButton {
+  height: auto;
+  width: auto;
+  padding: 0.8rem;
+
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  color: var(--text);
+
+  background-color: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 10px;
+
+  margin-left: 0.4%;
+  margin-right: 0.4%;
+
+  transition: 0.1s;
+}
+
+.toolbarButton:hover {
+  background-color: var(--bg);
+  transform: scale(1.05);
 }
