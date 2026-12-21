@@ -45,8 +45,9 @@ function generate_template(name, description, chars) {
 }
 
 async function select(chars) {
+  const name = document.getElementById("project-name").value
 
-  const id = (await API.createProject("nazwa")).id
+  const id = (await API.createProject(name)).id
 
   const object = Object.fromEntries(
     Array.from(chars, char => [char, []])
@@ -64,11 +65,5 @@ function select_chars() {
 }
 
 generate_templates()
-
-document.getElementById("input-characters").addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    select_chars()
-  }
-});
 
 document.getElementById("enter-characters").addEventListener("click", select_chars)

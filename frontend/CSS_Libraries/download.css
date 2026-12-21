@@ -5,22 +5,25 @@
 
 h1 {
     color: white;
+    padding: 5px;
+}
+
+h3 {
+    color: white;
 }
 
 
 .display-div {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    /* justify-content: center; */
     align-items: center;    
-    min-height: 100vh;      
-    padding: 10px;
     min-height: 100vh;
     padding: 10px;
-    gap: 20px;
+    gap: 30px;
 }
 
-.download-button {
+#download-button {
     text-decoration: none;
     display: inline-block;
     border: 2px solid white; 
