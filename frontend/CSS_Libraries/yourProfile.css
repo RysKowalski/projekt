@@ -49,8 +49,31 @@ h2 {
     border-radius: 1vw;
 
     transition: 0.1s;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .project:hover {
     transform: scale(1.03);
+}
+
+#create-new h1 {
+    font-size: 2rem;
+    width: 100%;
+    text-align: center;
+    border-bottom: 25vw;
+}
+
+.button {
+    font-size: 1.5rem;
+
+    color: var(--text);
+    padding: 0.5vw;
+
+    border: var(--border) 3px solid;
+    border-radius: 0.5vw;
+
+    font-family: 'Inter', sans-serif;
 }
