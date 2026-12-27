@@ -53,27 +53,37 @@ h2 {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-between;
 }
 
 .project:hover {
     transform: scale(1.03);
 }
 
-#create-new h1 {
+.project h1 {
     font-size: 2rem;
     width: 100%;
     text-align: center;
     border-bottom: 25vw;
+    margin-top: 20%;
 }
 
 .button {
     font-size: 1.5rem;
 
     color: var(--text);
-    padding: 0.5vw;
+    padding: 0.6vw;
 
     border: var(--border) 3px solid;
     border-radius: 0.5vw;
 
     font-family: 'Inter', sans-serif;
+}
+
+#create-new .button {
+    margin-bottom: 25%;
+}
+
+#template-project .button {
+    margin-bottom: 10%;
 }
